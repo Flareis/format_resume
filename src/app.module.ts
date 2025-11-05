@@ -1,0 +1,25 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ResumeModule } from './resume.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'postgres',
+      database: 'resume_optimizer',
+      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      synchronize: true, // Não usar em produção!
+      autoLoadEntities: true,
+    }),
+    ResumeModule,
+  ],
+})
+export class AppModule {}
